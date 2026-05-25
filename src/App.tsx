@@ -316,6 +316,55 @@ function About() {
   );
 }
 
+/* ──────────────────────────── Static menu fallback ──────────────────────────── */
+const FALLBACK_MENU: MenuItem[] = [
+  // Pizzas
+  { id: 101, name: 'Margherita', description: 'Sauce tomate, mozzarella fior di latte, basilic frais', price: 11.90, category: 'pizzas', image_url: '', is_popular: false },
+  { id: 102, name: '4 Fromages', description: 'Mozzarella, gorgonzola, chèvre, emmental fondu', price: 13.90, category: 'pizzas', image_url: '', is_popular: true },
+  { id: 103, name: 'Pepperoni', description: 'Sauce tomate, mozzarella, pepperoni croustillant', price: 13.50, category: 'pizzas', image_url: '', is_popular: true },
+  { id: 104, name: 'Plan B Spéciale', description: 'Sauce crème, poulet, lardons, champignons, emmental', price: 14.90, category: 'pizzas', image_url: '', is_popular: true },
+  { id: 105, name: 'Végétarienne', description: 'Sauce tomate, légumes grillés, mozzarella, roquette', price: 12.90, category: 'pizzas', image_url: '', is_popular: false },
+  { id: 106, name: 'Calzone', description: 'Sauce tomate, jambon, mozzarella, champignons, pliée et gratinée', price: 14.50, category: 'pizzas', image_url: '', is_popular: false },
+  { id: 107, name: 'Reine', description: 'Sauce tomate, mozzarella, jambon, champignons de Paris', price: 12.50, category: 'pizzas', image_url: '', is_popular: false },
+  { id: 108, name: 'Tartiflette', description: 'Crème, pommes de terre, lardons, reblochon fondant', price: 15.50, category: 'pizzas', image_url: '', is_popular: false },
+
+  // Burgers
+  { id: 201, name: 'Classic Burger', description: 'Steak haché, cheddar, salade, tomates, oignons confits, sauce maison', price: 12.90, category: 'burgers', image_url: '', is_popular: false },
+  { id: 202, name: 'BBQ Bacon', description: 'Steak haché, bacon croustillant, sauce BBQ fumée, cheddar, oignons frits', price: 14.50, category: 'burgers', image_url: '', is_popular: true },
+  { id: 203, name: 'Plan B Burger', description: 'Double steak haché, double cheddar, sauce secrète, cornichons', price: 16.90, category: 'burgers', image_url: '', is_popular: true },
+  { id: 204, name: 'Chicken Crispy', description: 'Poulet croustillant pané, sauce ranch, coleslaw, salade iceberg', price: 13.50, category: 'burgers', image_url: '', is_popular: false },
+  { id: 205, name: 'Mushroom Swiss', description: 'Steak haché, champignons sautés à l\'ail, emmental fondu, mayo truffe', price: 13.90, category: 'burgers', image_url: '', is_popular: false },
+  { id: 206, name: 'Smash Burger', description: 'Deux galettes écrasées, cheddar américain, pickles, moutarde', price: 14.90, category: 'burgers', image_url: '', is_popular: false },
+
+  // Tacos
+  { id: 301, name: 'Tacos Poulet', description: 'Escalope de poulet grillée, frites, fromage fondu, sauce algérienne', price: 10.90, category: 'tacos', image_url: '', is_popular: true },
+  { id: 302, name: 'Tacos Viande', description: 'Viande hachée assaisonnée, frites, fromage, sauce blanche', price: 11.50, category: 'tacos', image_url: '', is_popular: false },
+  { id: 303, name: 'Tacos Mix', description: 'Poulet et viande hachée, fromage coulant, frites, sauce au choix', price: 11.90, category: 'tacos', image_url: '', is_popular: true },
+  { id: 304, name: 'Tacos Merguez', description: 'Merguez épicée maison, harissa, fromage fondu, frites', price: 11.90, category: 'tacos', image_url: '', is_popular: false },
+  { id: 305, name: 'Tacos Chevalier', description: 'Poulet, merguez, viande hachée, triple fromage, frites', price: 13.90, category: 'tacos', image_url: '', is_popular: false },
+
+  // Salades
+  { id: 401, name: 'Salade César', description: 'Romaine, poulet grillé, parmesan, croûtons maison, sauce César', price: 10.90, category: 'salades', image_url: '', is_popular: false },
+  { id: 402, name: 'Chèvre Chaud', description: 'Mesclun, lardons, tomates cerises, croûtons au chèvre, vinaigrette miel', price: 11.50, category: 'salades', image_url: '', is_popular: true },
+  { id: 403, name: 'Salade Niçoise', description: 'Thon, olives, tomates, haricots verts, œuf dur, anchois', price: 11.90, category: 'salades', image_url: '', is_popular: false },
+  { id: 404, name: 'Avocat & Feta', description: 'Avocat frais, feta émiettée, roquette, tomates cerises, pignons de pin', price: 10.90, category: 'salades', image_url: '', is_popular: false },
+
+  // Desserts
+  { id: 501, name: 'Tiramisu Maison', description: 'Mascarpone crémeux, café intense, biscuits amaretti, cacao', price: 6.50, category: 'desserts', image_url: '', is_popular: true },
+  { id: 502, name: 'Fondant au Chocolat', description: 'Cœur coulant au chocolat noir 70%, boule de glace vanille', price: 7.50, category: 'desserts', image_url: '', is_popular: true },
+  { id: 503, name: 'Panna Cotta', description: 'Panna cotta vanille, coulis de fruits rouges frais', price: 6.00, category: 'desserts', image_url: '', is_popular: false },
+  { id: 504, name: 'Cheesecake New-York', description: 'Biscuit spéculoos, cream cheese, coulis de fruits rouges', price: 7.00, category: 'desserts', image_url: '', is_popular: false },
+  { id: 505, name: 'Moelleux Nutella', description: 'Gâteau moelleux au Nutella, crème chantilly maison', price: 6.50, category: 'desserts', image_url: '', is_popular: false },
+
+  // Boissons
+  { id: 601, name: 'Sodas', description: 'Coca-Cola, Fanta, Sprite, Orangina — 33cl', price: 2.80, category: 'boissons', image_url: '', is_popular: false },
+  { id: 602, name: 'Eau Minérale', description: 'Évian ou San Pellegrino — 50cl', price: 2.00, category: 'boissons', image_url: '', is_popular: false },
+  { id: 603, name: 'Jus de Fruits', description: 'Orange pressée, pomme, mangue, pamplemousse', price: 2.90, category: 'boissons', image_url: '', is_popular: false },
+  { id: 604, name: 'Bière Artisanale', description: 'Sélection de bières locales pression ou bouteille', price: 4.50, category: 'boissons', image_url: '', is_popular: false },
+  { id: 605, name: 'Limonade Maison', description: 'Citron frais, menthe, sirop de fleur de sureau, pétillant', price: 3.50, category: 'boissons', image_url: '', is_popular: true },
+  { id: 606, name: 'Café & Infusions', description: 'Espresso, allongé, cappuccino, thé ou infusion au choix', price: 2.50, category: 'boissons', image_url: '', is_popular: false },
+];
+
 /* ──────────────────────────── Menu Section ──────────────────────────── */
 function MenuSection() {
   const [items, setItems] = useState<MenuItem[]>([]);
@@ -331,8 +380,11 @@ function MenuSection() {
     try {
       const res = await fetch('/api/menu');
       const data = await res.json();
-      setItems(data);
-    } catch (err) { console.error(err); }
+      setItems(Array.isArray(data) && data.length > 0 ? data : FALLBACK_MENU);
+    } catch (err) {
+      console.error(err);
+      setItems(FALLBACK_MENU);
+    }
     finally { setLoading(false); }
   };
 
